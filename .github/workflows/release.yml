@@ -36,8 +36,8 @@ jobs:
             antigravity-termux_apt-android-7-debug_armeabi-v7a.apk \
             antigravity-termux_apt-android-7-debug_x86_64.apk \
             --title "Antigravity Termux ${{ inputs.tag }}" \
-            --notes "Builds prontos do Antigravity baseado no Termux (ARM64, Universal, ARMv7 e x86_64)." \
-            --clobber || gh release upload "${{ inputs.tag }}" \
+            --notes "Builds prontos do Antigravity baseado no Termux (ARM64, Universal, ARMv7 e x86_64)." || \
+          gh release upload "${{ inputs.tag }}" \
             antigravity-termux_apt-android-7-debug_arm64-v8a.apk \
             antigravity-termux_apt-android-7-debug_universal.apk \
             antigravity-termux_apt-android-7-debug_armeabi-v7a.apk \
