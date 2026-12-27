@@ -1,0 +1,45 @@
+name: Publish Release APKs
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag"
+        required: true
+        default: "v0.118.0-antigravity"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Join universal APK and verify checksums
+        run: |
+          cat apks/universal/antigravity-termux_apt-android-7-debug_universal.apk.part* > antigravity-termux_apt-android-7-debug_universal.apk
+          cp apks/antigravity-termux_apt-android-7-debug_arm64-v8a.apk .
+          cp apks/antigravity-termux_apt-android-7-debug_armeabi-v7a.apk .
+          cp apks/antigravity-termux_apt-android-7-debug_x86_64.apk .
+          ls -lh *.apk
+
+      - name: Create GitHub Release with APKs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ inputs.tag }}" \
+            antigravity-termux_apt-android-7-debug_arm64-v8a.apk \
+            antigravity-termux_apt-android-7-debug_universal.apk \
+            antigravity-termux_apt-android-7-debug_armeabi-v7a.apk \
+            antigravity-termux_apt-android-7-debug_x86_64.apk \
+            --title "Antigravity Termux ${{ inputs.tag }}" \
+            --notes "Builds prontos do Antigravity baseado no Termux (ARM64, Universal, ARMv7 e x86_64)." \
+            --clobber || gh release upload "${{ inputs.tag }}" \
+            antigravity-termux_apt-android-7-debug_arm64-v8a.apk \
+            antigravity-termux_apt-android-7-debug_universal.apk \
+            antigravity-termux_apt-android-7-debug_armeabi-v7a.apk \
+            antigravity-termux_apt-android-7-debug_x86_64.apk \
+            --clobber

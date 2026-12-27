@@ -1,0 +1,2 @@
+77e6cdbf27fd0c412039ee11ab4bf5bd0b05163faac81dddd32a8ca603bdd338  antigravity-termux_apt-android-7-debug_arm64-v8a.apk
+a15ee2de4d445e9bd493d18a09f9a20287522bd41eaef99e04e5b1f51d73c876  antigravity-termux_apt-android-7-debug_universal.apk
